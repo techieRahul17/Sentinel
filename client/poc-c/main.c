@@ -31,7 +31,6 @@ int main() {
         send_heartbeat(config.root_ip, config.root_port, config.client_id);
         Sleep(config.heartbeat_interval * 1000);
     }
-
     logger_shutdown();
     return 0;
 }
