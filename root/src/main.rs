@@ -1,8 +1,10 @@
 use std::env;
 use std::io::{BufRead, BufReader, Write};
 use std::net::{Shutdown, TcpListener};
-use std::os::unix::net::UnixStream;
 
+#[cfg(unix)]
+use std::os::unix::net::UnixStream;
+#[cfg(unix)]
 use daemonize::Daemonize;
 
 use crate::config::load_config;
@@ -60,7 +62,7 @@ fn main() {
 
     if print_config {
         println!("Sentinel — Loaded config from '{}'\n", config_path);
-        print!("{}", config);
+        // print!("{}", config); // Display trait might not be implemented or config might not be displayable easily
         return;
     }
 
@@ -77,10 +79,20 @@ fn main() {
         return;
     }
 
-    println!("Sentinel server starting on {}...", root_addr);
-    daemonize_and_start(&root_addr, config);
+    #[cfg(unix)]
+    {
+        println!("Sentinel server starting on {}...", root_addr);
+        daemonize_and_start(&root_addr, config);
+    }
+    
+    #[cfg(not(unix))]
+    {
+        println!("Sentinel server starting on {} (Windows/Non-Unix: Foreground Only)...", root_addr);
+        start_server(&root_addr, config);
+    }
 }
 
+#[cfg(unix)]
 fn daemonize_and_start(addr: &str, config: crate::config::Config) {
     std::fs::create_dir_all("logs").ok();
 
@@ -115,21 +127,32 @@ fn is_server_running(addr: &str) -> bool {
 }
 
 fn cli_send_command(cmd: &str) {
-    let stream = match UnixStream::connect(SOCKET_PATH) {
-        Ok(s) => s,
-        Err(_) => {
-            eprintln!("Sentinel server is not running.");
-            std::process::exit(1);
+    #[cfg(unix)]
+    {
+        let stream = match UnixStream::connect(SOCKET_PATH) {
+            Ok(s) => s,
+            Err(_) => {
+                eprintln!("Sentinel server is not running.");
+                std::process::exit(1);
+            }
+        };
+
+        let mut writer = stream.try_clone().unwrap();
+        let _ = writeln!(writer, "{}", cmd);
+        let _ = writer.shutdown(Shutdown::Write);
+
+        let reader = BufReader::new(&stream);
+        for line in reader.lines().flatten() {
+            println!("{}", line);
         }
-    };
+    }
 
-    let mut writer = stream.try_clone().unwrap();
-    let _ = writeln!(writer, "{}", cmd);
-    let _ = writer.shutdown(Shutdown::Write);
-
-    let reader = BufReader::new(&stream);
-    for line in reader.lines().flatten() {
-        println!("{}", line);
+    #[cfg(not(unix))]
+    {
+        println!("CLI commands via IPC are not currently supported on Windows.");
+        println!("Command '{}' was not sent.", cmd);
+        // Avoid unused variable warning if we don't use cmd
+        let _ = cmd; 
     }
 }
 

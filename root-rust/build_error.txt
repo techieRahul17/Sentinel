@@ -1,0 +1,76 @@
+    Checking sentinel-root v0.1.0 (D:\Sentinel\root-rust)
+error[E0433]: failed to resolve: could not find `Options` in `client`
+  --> src\main.rs:21:83
+   |
+21 |     let client = Client::new(vec![KAFKA_CONNECTION.to_string()], rskafka::client::Options::default()).await?;
+   |                                                                                   ^^^^^^^ could not find `Options` in `client`
+
+error[E0433]: failed to resolve: could not find `time` in `rskafka`
+  --> src\main.rs:65:49
+   |
+65 | ...                   timestamp: rskafka::time::OffsetDateTime::now_utc(),
+   |                                           ^^^^ could not find `time` in `rskafka`
+
+warning: unused import: `AsyncReadExt`
+ --> src\main.rs:2:17
+  |
+2 | use tokio::io::{AsyncReadExt, AsyncBufReadExt, BufReader};
+  |                 ^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `partition::PartitionClient`
+ --> src\main.rs:4:22
+  |
+4 |     client::{Client, partition::PartitionClient},
+  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::time::Duration`
+ --> src\main.rs:8:5
+  |
+8 | use std::time::Duration;
+  |     ^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `chrono::Local`
+ --> src\main.rs:9:5
+  |
+9 | use chrono::Local;
+  |     ^^^^^^^^^^^^^
+
+error[E0599]: no function or associated item named `new` found for struct `rskafka::client::Client` in the current scope
+  --> src\main.rs:21:26
+   |
+21 |     let client = Client::new(vec![KAFKA_CONNECTION.to_string()], rskafka::client::Options::default()).await?;
+   |                          ^^^ function or associated item not found in `rskafka::client::Client`
+
+error[E0282]: type annotations needed
+  --> src\main.rs:21:9
+   |
+21 |     let client = Client::new(vec![KAFKA_CONNECTION.to_string()], rskafka::client::Options::default()).await?;
+   |         ^^^^^^
+22 |     let partition_client = Arc::new(client.partition_client(TOPIC_NAME.to_string(), 0).await?);
+   |                                     ------ type must be known at this point
+   |
+help: consider giving `client` an explicit type
+   |
+21 |     let client: /* Type */ = Client::new(vec![KAFKA_CONNECTION.to_string()], rskafka::client::Options::default()).await?;
+   |               ++++++++++++
+
+error[E0282]: type annotations needed for `Arc<_>`
+  --> src\main.rs:22:9
+   |
+22 |     let partition_client = Arc::new(client.partition_client(TOPIC_NAME.to_string(), 0).await?);
+   |         ^^^^^^^^^^^^^^^^
+...
+31 |         let partition_client = partition_client.clone();
+   |                                ---------------- type must be known at this point
+   |
+help: consider giving `partition_client` an explicit type, where the placeholders `_` are specified
+   |
+22 |     let partition_client: Arc<T> = Arc::new(client.partition_client(TOPIC_NAME.to_string(), 0).await?);
+   |                         ++++++++
+
+Some errors have detailed explanations: E0282, E0433, E0599.
+For more information about an error, try `rustc --explain E0282`.
+warning: `sentinel-root` (bin "sentinel-root") generated 4 warnings
+error: could not compile `sentinel-root` (bin "sentinel-root") due to 5 previous errors; 4 warnings emitted

@@ -1,7 +1,10 @@
 use std::collections::HashMap;
 use std::fs::{self, OpenOptions};
-use std::io::{BufRead, BufReader, Read, Write};
+use std::io::{Read, Write};
+#[cfg(unix)]
+use std::io::{BufRead, BufReader};
 use std::net::{TcpListener, TcpStream};
+#[cfg(unix)]
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::sync::{Arc, Mutex};
 use std::thread;
@@ -10,7 +13,10 @@ use chrono::Local;
 
 use crate::config::{Config, Node};
 
+#[cfg(unix)]
 pub const SOCKET_PATH: &str = "/tmp/sentinel.sock";
+#[cfg(not(unix))]
+pub const SOCKET_PATH: &str = "";
 
 type ActiveNodes = Arc<Mutex<HashMap<u32, NodeInfo>>>;
 
@@ -53,8 +59,11 @@ pub fn start_server(addr: &str, config: Config) {
 
     // CLI socket runs in its own thread so it can serve queries while the TCP
     // listener blocks on incoming node connections.
-    let cli_nodes = Arc::clone(&active_nodes);
-    thread::spawn(move || run_cli_socket(cli_nodes));
+    #[cfg(unix)]
+    {
+        let cli_nodes = Arc::clone(&active_nodes);
+        thread::spawn(move || run_cli_socket(cli_nodes));
+    }
 
     let listener = TcpListener::bind(addr).expect("Failed to bind root server");
     log_to_file("sentinel", &format!("Root listening on {}", addr));
@@ -170,6 +179,7 @@ fn unregister_node(active_nodes: &ActiveNodes, id: u32, log_target: &str) {
 
 // ─── CLI socket ─────────────────────────────────────────────────────────────
 
+#[cfg(unix)]
 fn run_cli_socket(active_nodes: ActiveNodes) {
     let _ = fs::remove_file(SOCKET_PATH);
     let listener = UnixListener::bind(SOCKET_PATH).expect("Failed to bind CLI socket");
@@ -186,6 +196,7 @@ fn run_cli_socket(active_nodes: ActiveNodes) {
     }
 }
 
+#[cfg(unix)]
 fn handle_cli_client(stream: UnixStream, active_nodes: ActiveNodes) {
     let mut reader = BufReader::new(&stream);
     let mut writer = stream.try_clone().unwrap();

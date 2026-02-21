@@ -7,8 +7,10 @@ edition = "2024"
 name = "sentinel"
 path = "src/main.rs"
 
+[target.'cfg(unix)'.dependencies]
+daemonize = "0.5"
+
 [dependencies]
 serde = {version = "1.0.228", features = ["derive"] }
 toml = "1.0.0"
-daemonize = "0.5"
 chrono = "0.4"

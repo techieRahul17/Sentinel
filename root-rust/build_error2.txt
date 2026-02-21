@@ -1,0 +1,72 @@
+    Checking sentinel-root v0.1.0 (D:\Sentinel\root-rust)
+warning: unused import: `AsyncReadExt`
+ --> src\main.rs:2:17
+  |
+2 | use tokio::io::{AsyncReadExt, AsyncBufReadExt, BufReader};
+  |                 ^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `partition::PartitionClient`
+ --> src\main.rs:4:29
+  |
+4 |     client::{ClientBuilder, partition::PartitionClient},
+  |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::time::Duration`
+ --> src\main.rs:9:5
+  |
+9 | use std::time::Duration;
+  |     ^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `chrono::Local`
+  --> src\main.rs:10:5
+   |
+10 | use chrono::Local;
+   |     ^^^^^^^^^^^^^
+
+error[E0061]: this method takes 3 arguments but 2 arguments were supplied
+   --> src\main.rs:23:44
+    |
+ 23 |     let partition_client = Arc::new(client.partition_client(TOPIC_NAME.to_string(), 0).await?);
+    |                                            ^^^^^^^^^^^^^^^^--------------------------- argument #3 of type `UnknownTopicHandling` is missing
+    |
+note: method defined here
+   --> C:\Users\Rahul V S\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\rskafka-0.4.0\src\client\mod.rs:130:18
+    |
+130 |     pub async fn partition_client(
+    |                  ^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+ 23 |     let partition_client = Arc::new(client.partition_client(TOPIC_NAME.to_string(), 0, /* UnknownTopicHandling */).await?);
+    |                                                                                      ++++++++++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src\main.rs:66:40
+   |
+66 | ...                   timestamp: OffsetDateTime::now_utc(),
+   |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `DateTime<Utc>`, found `OffsetDateTime`
+   |
+   = note: expected struct `DateTime<Utc>`
+              found struct `OffsetDateTime`
+
+error[E0061]: this method takes 2 arguments but 1 argument was supplied
+   --> src\main.rs:69:58
+    |
+ 69 |                         if let Err(e) = partition_client.produce(vec![record]).await {
+    |                                                          ^^^^^^^-------------- argument #2 of type `Compression` is missing
+    |
+note: method defined here
+   --> C:\Users\Rahul V S\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\rskafka-0.4.0\src\client\partition.rs:192:18
+    |
+192 |     pub async fn produce(
+    |                  ^^^^^^^
+help: provide the argument
+    |
+ 69 |                         if let Err(e) = partition_client.produce(vec![record], /* Compression */).await {
+    |                                                                              +++++++++++++++++++
+
+Some errors have detailed explanations: E0061, E0308.
+For more information about an error, try `rustc --explain E0061`.
+warning: `sentinel-root` (bin "sentinel-root") generated 4 warnings
+error: could not compile `sentinel-root` (bin "sentinel-root") due to 3 previous errors; 4 warnings emitted
