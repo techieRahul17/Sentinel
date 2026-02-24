@@ -1,0 +1,2 @@
+﻿* Unmerged path archives/poc-c/configloader.c
+* Unmerged path archives/poc-c/configloader.h

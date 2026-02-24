@@ -1,4 +1,6 @@
-__pycache__
+# Python
+__pycache__/
+*.pyc
 
 root/target
 root-rust/target

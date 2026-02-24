@@ -1,0 +1,4 @@
+﻿origin	https://github.com/techieRahul17/Sentinel.git (fetch)
+origin	https://github.com/techieRahul17/Sentinel.git (push)
+upstream	https://github.com/Balamurugan1962/Sentinel.git (fetch)
+upstream	https://github.com/Balamurugan1962/Sentinel.git (push)

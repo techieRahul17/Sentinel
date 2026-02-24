@@ -1,0 +1,12 @@
+﻿* Kafka
+  main
+  poc-c
+  poc-linux
+  poc-rust
+  vsrfrend
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+  remotes/origin/poc-rust
+  remotes/origin/vsrfrend
+  remotes/upstream/main
+  remotes/upstream/poc-rust
