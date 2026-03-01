@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  teacher-server:
+    build:
+      context: ./root
+    container_name: sentinel-teacher-root
+    ports:
+      - "1612:1612"
+    environment:
+      - ROOT_IP=0.0.0.0
+      - ROOT_PORT=1612
+      - TZ=Asia/Kolkata
+    # Mount local logs directory to easily view them outside docker
+    volumes:
+      - ./demo-logs:/root/.sentinel/logs
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    networks:
+      - sentinel-net
+
+  student-client-1:
+    build:
+      context: ./client
+    container_name: sentinel-client-1
+    environment:
+      - CLIENT_ID=101
+      - ROOT_IP=teacher-server
+      - ROOT_PORT=1612
+      - HEARTBEAT_INTERVAL=5
+      - TZ=Asia/Kolkata
+    volumes:
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    depends_on:
+      - teacher-server
+    networks:
+      - sentinel-net
+
+  student-client-2:
+    build:
+      context: ./client
+    container_name: sentinel-client-2
+    environment:
+      - CLIENT_ID=102
+      - ROOT_IP=teacher-server
+      - ROOT_PORT=1612
+      - HEARTBEAT_INTERVAL=5
+      - TZ=Asia/Kolkata
+    volumes:
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    depends_on:
+      - teacher-server
+    networks:
+      - sentinel-net
+
+  student-client-3:
+    build:
+      context: ./client
+    container_name: sentinel-client-3
+    environment:
+      - CLIENT_ID=103
+      - ROOT_IP=teacher-server
+      - ROOT_PORT=1612
+      - HEARTBEAT_INTERVAL=5
+      - TZ=Asia/Kolkata
+    volumes:
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    depends_on:
+      - teacher-server
+    networks:
+      - sentinel-net
+
+networks:
+  sentinel-net:
+    driver: bridge

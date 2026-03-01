@@ -9,12 +9,16 @@ use std::ffi::OsString;
 use rand::{distributions::Alphanumeric, Rng};
 
 use tokio::{
-    net::{TcpListener, TcpStream},
-    time::sleep,
-    sync::mpsc,
     io::{AsyncReadExt, AsyncWriteExt},
+    net::TcpStream,
+    sync::mpsc,
+    time::sleep,
 };
 use tokio_util::sync::CancellationToken;
+
+use interprocess::local_socket::tokio::prelude::{LocalSocketListener, LocalSocketStream};
+use interprocess::local_socket::traits::tokio::{Listener as _, Stream as _};
+use interprocess::local_socket::{GenericNamespaced, ToNsName, ListenerOptions};
 
 use serde::{Deserialize, Serialize};
 use chrono::Local;
@@ -30,7 +34,9 @@ use windows_service::{
     service_dispatcher,
 };
 
-// Define the Windows Service entry point
+#[cfg(unix)]
+use daemonize::Daemonize;
+
 #[cfg(windows)]
 define_windows_service!(ffi_service_main, my_service_main);
 
@@ -50,7 +56,6 @@ struct Event {
     timestamp: String,
 }
 
-// IPC Protocol
 #[derive(Serialize, Deserialize, Debug)]
 struct IpcRequest {
     command: String,
@@ -67,7 +72,7 @@ struct IpcResponse {
 const SERVICE_NAME: &str = "SentinelClient";
 #[cfg(windows)]
 const SERVICE_TYPE: ServiceType = ServiceType::OWN_PROCESS;
-const IPC_ADDR: &str = "127.0.0.1:5678";
+const IPC_ADDR: &str = "@sentinel-ipc.sock";
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().collect();
@@ -76,22 +81,40 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     }
 
-    // Try to start as a service first
     #[cfg(windows)]
     match service_dispatcher::start(SERVICE_NAME, ffi_service_main) {
-        Ok(_) => Ok(()),
-        Err(_e) => {
-            // If failed to connect to service controller (likely running from console),
-            // run directly
-             println!("Running in console mode...");
-             run_async_main(None);
-             Ok(())
+        Ok(_) => return Ok(()),
+        Err(_) => {
+            println!("Windows Service dispatcher failed. Running in console mode...");
+            run_async_main(None, None);
+            return Ok(());
         }
     }
-    #[cfg(not(windows))]
+
+    #[cfg(unix)]
     {
-        println!("Non-windows platform, running console mode...");
-        run_async_main(None);
+        println!("Starting as Linux daemon...");
+        // Resolve absolute path before daemonizing changes the CWD to /tmp
+        let current_dir = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+        let config_path = current_dir.join("config.toml");
+        
+        match Daemonize::new().working_directory("/tmp").start() {
+            Ok(_) => {
+                run_async_main(None, Some(config_path));
+                return Ok(());
+            }
+            Err(e) => {
+                eprintln!("Failed to daemonize ({}). Running in console...", e);
+                run_async_main(None, Some(config_path));
+                return Ok(());
+            }
+        }
+    }
+
+    #[cfg(not(any(windows, unix)))]
+    {
+        println!("Running in console mode...");
+        run_async_main(None, None);
         Ok(())
     }
 }
@@ -103,8 +126,9 @@ fn run_ipc_test() {
         .expect("Failed to build runtime");
 
     rt.block_on(async {
-        println!("Connecting to {}", IPC_ADDR);
-        match TcpStream::connect(IPC_ADDR).await {
+        println!("Connecting to IPC: {}", IPC_ADDR);
+        let name = IPC_ADDR.to_ns_name::<GenericNamespaced>().unwrap();
+        match LocalSocketStream::connect(name).await {
             Ok(mut stream) => {
                 println!("Connected!");
                 let start = std::time::Instant::now();
@@ -189,7 +213,7 @@ fn run_service(_arguments: Vec<OsString>) -> windows_service::Result<()> {
     status_handle.set_service_status(next_status)?;
 
     // Run the async runtime
-    run_async_main(Some(shutdown_rx));
+    run_async_main(Some(shutdown_rx), None);
 
     let next_status = ServiceStatus {
         service_type: SERVICE_TYPE,
@@ -205,35 +229,57 @@ fn run_service(_arguments: Vec<OsString>) -> windows_service::Result<()> {
     Ok(())
 }
 
-fn run_async_main(shutdown_rx: Option<std::sync::mpsc::Receiver<()>>) {
+fn write_log_sync(module: &str, message: &str) {
+    let line = format!("{}|{}|{}\n", module, Local::now().format("%Y-%m-%d %H:%M:%S%.3f"), message);
+    
+    #[cfg(windows)]
+    let log_path = PathBuf::from("C:\\Sentinel\\sentinel_debug.log");
+    #[cfg(not(windows))]
+    let log_path = PathBuf::from("/tmp/sentinel_debug.log"); 
+
+    let file_res = std::fs::OpenOptions::new().create(true).append(true).open(&log_path);
+    let mut file = match file_res {
+        Ok(f) => f,
+        Err(_) => {
+            std::fs::OpenOptions::new().create(true).append(true).open("sentinel_debug.log").expect("Fallback log write failed")
+        }
+    };
+    use std::io::Write;
+    let _ = file.write_all(line.as_bytes());
+}
+
+fn run_async_main(shutdown_rx: Option<std::sync::mpsc::Receiver<()>>, explicit_config_path: Option<PathBuf>) {
     let rt = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .build()
         .expect("Failed to build Tokio runtime");
 
     rt.block_on(async move {
-        // Log startup
-        let _ = write_log("System", "Service starting...").await;
+        write_log_sync("System", "Service starting...");
         
         // Cancellation Token
         let token = CancellationToken::new();
 
         // Load Config
-        #[cfg(windows)]
-        let exe_dir = {
-            let exe_path = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("."));
-            exe_path.parent().unwrap_or_else(|| std::path::Path::new(".")).to_path_buf()
+        let config_path = if let Some(path) = explicit_config_path {
+            path
+        } else {
+            #[cfg(windows)]
+            let exe_dir = {
+                let exe_path = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("."));
+                exe_path.parent().unwrap_or_else(|| std::path::Path::new(".")).to_path_buf()
+            };
+    
+            #[cfg(not(windows))]
+            let exe_dir = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+    
+            exe_dir.join("config.toml")
         };
-
-        #[cfg(not(windows))]
-        let exe_dir = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
-
-        let config_path = exe_dir.join("config.toml");
         
         let config_data = match std::fs::read_to_string(&config_path) {
             Ok(c) => c,
             Err(e) => {
-                let _ = write_log("Error", &format!("Cannot read config at {:?}: {}", config_path, e)).await;
+                write_log_sync("Error", &format!("Cannot read config at {:?}: {}", config_path, e));
                 return;
             }
         };
@@ -241,25 +287,49 @@ fn run_async_main(shutdown_rx: Option<std::sync::mpsc::Receiver<()>>) {
         let config: Config = match toml::from_str(&config_data) {
              Ok(c) => c,
              Err(e) => {
-                 let _ = write_log("Error", &format!("Invalid TOML: {}", e)).await;
+                 write_log_sync("Error", &format!("Invalid TOML: {}", e));
                  return;
              }
         };
 
-        let listener = match TcpListener::bind(IPC_ADDR).await {
+        let name = IPC_ADDR.to_ns_name::<GenericNamespaced>().unwrap();
+        
+        let listener = match ListenerOptions::new().name(name).create_tokio() {
             Ok(l) => l,
             Err(e) => {
-                 let _ = write_log("IPC", &format!("Failed to bind TCP: {}", e)).await;
+                 write_log_sync("Error", &format!("Sentinel is already running (Address in use) or IPC failed: {}", e));
                  return;
             }
         };
-        let _ = write_log("IPC", &format!("Listening on {}", IPC_ADDR)).await;
+        write_log_sync("IPC", &format!("Listening on {}", IPC_ADDR));
 
         let (tx, rx) = mpsc::channel(100);
 
+        // 1. Root Handshake - blocking gate before spawning other workers
+        let root_addr = format!("{}:{}", config.root_ip, config.root_port);
+        let node_id: u32 = config.client_id.parse().unwrap_or(0);
+        write_log_sync("SYSTEM", "Attempting connection to Root Server...");
+        
+        loop {
+            if token.is_cancelled() { return; }
+            match TcpStream::connect(&root_addr).await {
+                Ok(mut stream) => {
+                    let message = format!("HELLO {}\n", node_id);
+                    if let Ok(_) = stream.write_all(message.as_bytes()).await {
+                        write_log_sync("NETWORK", "Successful handshake with Root. Gating opened.");
+                        break;
+                    }
+                }
+                Err(_) => {
+                    write_log_sync("NETWORK", "Connection to root failed. Polling...");
+                }
+            }
+            sleep(Duration::from_secs(config.heartbeat_interval)).await;
+        }
+
+        // 2. Spawn Data Transmission Task
         tokio::spawn(data_transmission_task(rx, config.clone(), token.clone()));
         
-        // Initial event
         let _ = tx.send(Event {
             module: "SYSTEM".into(),
             event_type: "startup".into(),
@@ -267,14 +337,15 @@ fn run_async_main(shutdown_rx: Option<std::sync::mpsc::Receiver<()>>) {
             timestamp: Local::now().format("%Y-%m-%d %H:%M:%S%.3f").to_string(),
         }).await;
 
+        // 3. Spawn dependent services (Heartbeat, IPC)
         tokio::spawn(heartbeat_task(config.clone(), tx.clone(), token.clone()));
         tokio::spawn(network_monitor_task(tx.clone(), token.clone()));
-        tokio::spawn(network_logger_task(tx.clone(), token.clone()));
-        tokio::spawn(keyboard_task(tx.clone(), token.clone()));
-        tokio::spawn(mouse_task(tx.clone(), token.clone()));
-        
-        // Spawn IPC Task
         tokio::spawn(ipc_task(listener, tx.clone(), token.clone()));
+        
+        // 4. Spawn Dedicated OS threads for logging
+        start_network_logger_thread(tx.clone(), token.clone());
+        start_keyboard_thread(tx.clone(), token.clone());
+        start_mouse_thread(tx.clone(), token.clone());
 
         // Wait for shutdown
         if let Some(rx_channel) = shutdown_rx {
@@ -297,39 +368,8 @@ fn run_async_main(shutdown_rx: Option<std::sync::mpsc::Receiver<()>>) {
         // Give tasks a moment to cleanup
         sleep(Duration::from_millis(500)).await;
 
-        let _ = write_log("System", "Service stopping...").await;
+        write_log_sync("System", "Service stopping...");
     });
-}
-
-async fn write_log(module: &str, message: &str) {
-     let line = format!("{}|{}|{}\n", module, Local::now().format("%Y-%m-%d %H:%M:%S%.3f"), message);
-     
-     // Determine log path based on OS or configuration
-     #[cfg(windows)]
-     let log_path = PathBuf::from("C:\\Sentinel\\sentinel_debug.log");
-     
-     #[cfg(not(windows))]
-     let log_path = PathBuf::from("sentinel_debug.log"); 
-
-     let file_res = tokio::fs::OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(&log_path)
-        .await;
-
-     let mut file = match file_res {
-         Ok(f) => f,
-         Err(_) => {
-             // Fallback to local file if absolute path fails 
-             tokio::fs::OpenOptions::new()
-                .create(true)
-                .append(true)
-                .open("sentinel_debug.log")
-                .await
-                .expect("Panic log")
-         }
-     };
-     let _ = file.write_all(line.as_bytes()).await;
 }
 
 async fn data_transmission_task(mut rx: mpsc::Receiver<Event>, config: Config, token: CancellationToken) {
@@ -385,21 +425,18 @@ async fn data_transmission_task(mut rx: mpsc::Receiver<Event>, config: Config, t
     }
 }
 
-async fn ipc_task(listener: TcpListener, _tx: mpsc::Sender<Event>, token: CancellationToken) {
+async fn ipc_task(listener: LocalSocketListener, _tx: mpsc::Sender<Event>, token: CancellationToken) {
     loop {
         tokio::select! {
             _ = token.cancelled() => return,
             res = listener.accept() => {
                 match res {
-                    Ok((stream, _addr)) => {
-                        if let Ok(peer) = stream.peer_addr() {
-                             if peer.ip().is_loopback() {
-                                 tokio::spawn(handle_client(stream));
-                             }
-                        }
+                    Ok(stream) => {
+                        // Native Interprocess sockets are local
+                        tokio::spawn(handle_client(stream));
                     }
                     Err(e) => {
-                         let _ = write_log("IPC", &format!("Accept error: {}", e)).await;
+                         write_log_sync("IPC", &format!("Accept error: {}", e));
                     }
                 }
             }
@@ -407,7 +444,7 @@ async fn ipc_task(listener: TcpListener, _tx: mpsc::Sender<Event>, token: Cancel
     }
 }
 
-async fn handle_client(mut stream: TcpStream) {
+async fn handle_client(mut stream: LocalSocketStream) {
     let mut buf = [0; 1024];
     match stream.read(&mut buf).await {
         Ok(n) if n > 0 => {
@@ -456,7 +493,6 @@ async fn heartbeat_task(config: Config, tx: mpsc::Sender<Event>, token: Cancella
         match TcpStream::connect(&addr).await {
             Ok(mut stream) => {
                 let message = format!("HELLO {}\n", node_id);
-                // We don't really care about result for heartbeat usually, but...
                 let _ = stream.write_all(message.as_bytes()).await;
                  let _ = tx.send(Event {
                     module: "NETWORK".into(),
@@ -499,69 +535,66 @@ async fn network_monitor_task(tx: mpsc::Sender<Event>, token: CancellationToken)
 }
 
 
-async fn network_logger_task(tx: mpsc::Sender<Event>, token: CancellationToken) {
-    loop {
-        let timestamp = Local::now().format("%Y-%m-%d %H:%M:%S%.3f").to_string();
-        let random_string: String = rand::thread_rng()
-            .sample_iter(&Alphanumeric)
-            .take(20)
-            .map(char::from)
-            .collect();
+fn start_network_logger_thread(tx: mpsc::Sender<Event>, token: CancellationToken) {
+    std::thread::spawn(move || {
+        loop {
+            if token.is_cancelled() { return; }
+            let timestamp = Local::now().format("%Y-%m-%d %H:%M:%S%.3f").to_string();
+            let random_string: String = rand::thread_rng()
+                .sample_iter(&Alphanumeric)
+                .take(20)
+                .map(char::from)
+                .collect();
 
-        let _ = tx.send(Event {
-            module: "NETWORK_LOG".into(),
-            event_type: "random_log".into(),
-            metadata: random_string,
-            timestamp,
-        }).await;
-        
-        tokio::select! {
-            _ = token.cancelled() => return,
-            _ = sleep(Duration::from_millis(10)) => {}
+            let _ = tx.blocking_send(Event {
+                module: "NETWORK_LOG".into(),
+                event_type: "random_log".into(),
+                metadata: random_string,
+                timestamp,
+            });
+            std::thread::sleep(Duration::from_millis(100));
         }
-    }
+    });
 }
 
-async fn keyboard_task(tx: mpsc::Sender<Event>, token: CancellationToken) {
-    loop {
-        let timestamp = Local::now().format("%Y-%m-%d %H:%M:%S%.3f").to_string();
-        let random_string: String = rand::thread_rng()
-            .sample_iter(&Alphanumeric)
-            .take(20)
-            .map(char::from)
-            .collect();
-        let _ = tx.send(Event {
-            module: "KEYBOARD".into(),
-            event_type: "random_log".into(),
-            metadata: random_string,
-            timestamp,
-        }).await;
-        
-        tokio::select! {
-            _ = token.cancelled() => return,
-            _ = sleep(Duration::from_millis(10)) => {}
+fn start_keyboard_thread(tx: mpsc::Sender<Event>, token: CancellationToken) {
+    std::thread::spawn(move || {
+        loop {
+            if token.is_cancelled() { return; }
+            let timestamp = Local::now().format("%Y-%m-%d %H:%M:%S%.3f").to_string();
+            let random_string: String = rand::thread_rng()
+                .sample_iter(&Alphanumeric)
+                .take(20)
+                .map(char::from)
+                .collect();
+            let _ = tx.blocking_send(Event {
+                module: "KEYBOARD".into(),
+                event_type: "random_log".into(),
+                metadata: random_string,
+                timestamp,
+            });
+            std::thread::sleep(Duration::from_millis(100));
         }
-    }
+    });
 }
 
-async fn mouse_task(tx: mpsc::Sender<Event>, token: CancellationToken) {
-    loop {
-        let timestamp = Local::now().format("%Y-%m-%d %H:%M:%S%.3f").to_string();
-        let random_string: String = rand::thread_rng()
-            .sample_iter(&Alphanumeric)
-            .take(20)
-            .map(char::from)
-            .collect();
-        let _ = tx.send(Event {
-            module: "MOUSE".into(),
-            event_type: "random_log".into(),
-            metadata: random_string,
-            timestamp,
-        }).await;
-
-        tokio::select! {
-            _ = token.cancelled() => return,
-            _ = sleep(Duration::from_millis(10)) => {}
+fn start_mouse_thread(tx: mpsc::Sender<Event>, token: CancellationToken) {
+    std::thread::spawn(move || {
+        loop {
+            if token.is_cancelled() { return; }
+            let timestamp = Local::now().format("%Y-%m-%d %H:%M:%S%.3f").to_string();
+            let random_string: String = rand::thread_rng()
+                .sample_iter(&Alphanumeric)
+                .take(20)
+                .map(char::from)
+                .collect();
+            let _ = tx.blocking_send(Event {
+                module: "MOUSE".into(),
+                event_type: "random_log".into(),
+                metadata: random_string,
+                timestamp,
+            });
+            std::thread::sleep(Duration::from_millis(100));
         }
-    }
+    });
 }

@@ -1,4 +1,4 @@
-client_id = "1"
+client_id = "test1"
 root_ip = "127.0.0.1"
 root_port = 9000
 heartbeat_interval = 5

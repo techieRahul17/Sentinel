@@ -5,3 +5,4 @@ __pycache__/
 root/target
 root-rust/target
 client/poc-rust/target
+demo_instructions.md

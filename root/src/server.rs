@@ -112,7 +112,10 @@ fn parse_handshake(stream: &mut TcpStream, peer_ip: &std::net::IpAddr) -> Option
     })?;
 
     let parts: Vec<&str> = line.trim().split_whitespace().collect();
-    if parts.len() != 2 || parts[0] != "HELLO" {
+    if parts.is_empty() { return None; }
+    
+    // Some TCP streams might send "HELLO 101" with multiple trailing newlines
+    if parts[0] != "HELLO" || parts.len() < 2 {
         log_to_file(
             "unknown",
             &format!("Malformed handshake from {}: {:?}", peer_ip, line),

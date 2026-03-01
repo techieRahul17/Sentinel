@@ -1,5 +1,8 @@
+use std::env;
+use std::fs;
 use std::io::{BufRead, BufReader, Write};
-use std::net::{Shutdown, TcpListener};
+use std::net::{Ipv4Addr, Shutdown, TcpListener};
+use std::path::{Path, PathBuf};
 
 #[cfg(unix)]
 use std::os::unix::net::UnixStream;
@@ -108,7 +111,7 @@ fn main() {
     let config = load_config(&config_path);
 
     if print_config {
-        println!("Sentinel — Loaded config from '{}'\n", config_path);
+        println!("Sentinel — Loaded config from '{}'\n", config_path.display());
         // print!("{}", config); // Display trait might not be implemented or config might not be displayable easily
         return;
     }
@@ -140,8 +143,13 @@ fn main() {
 }
 
 #[cfg(unix)]
-fn daemonize_and_start(addr: &str, config: crate::config::Config) {
-    std::fs::create_dir_all("logs").ok();
+fn daemonize_and_start(addr: &str, _config: crate::config::Config) {
+    let base_dir = get_base_dir();
+    let log_dir = base_dir.join("logs");
+    std::fs::create_dir_all(&log_dir).ok();
+
+    let sentinel_log = log_dir.join("sentinel.log");
+    let sentinel_err = log_dir.join("sentinel.err");
 
     let stdout = std::fs::OpenOptions::new()
         .create(true)
@@ -153,7 +161,7 @@ fn daemonize_and_start(addr: &str, config: crate::config::Config) {
         .create(true)
         .append(true)
         .open(&sentinel_err)
-        .expect("Failed to open logs/sentinel.log");
+        .expect("Failed to open logs/sentinel.err");
 
     let daemon = Daemonize::new()
         .working_directory(&base_dir)

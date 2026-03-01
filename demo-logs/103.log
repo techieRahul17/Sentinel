@@ -1,0 +1,420 @@
+[2026-03-01 20:04:17] Node 103 connected (active: 1)
+[2026-03-01 20:04:17] Node 103 says: NETWORK|2026-03-01 20:04:17|network_status|up
+
+[2026-03-01 20:04:27] Node 103 says: KEYBOARD|2026-03-01 20:04:27|activity|keys_pressed=4
+
+[2026-03-01 20:04:32] Node 103 says: MOUSE|2026-03-01 20:04:32|activity|movement_detected
+
+[2026-03-01 20:04:37] Node 103 says: KEYBOARD|2026-03-01 20:04:37|activity|keys_pressed=4
+
+[2026-03-01 20:04:47] Node 103 says: MOUSE|2026-03-01 20:04:47|activity|movement_detected
+
+[2026-03-01 20:04:47] Node 103 says: KEYBOARD|2026-03-01 20:04:47|activity|keys_pressed=4
+
+[2026-03-01 20:04:57] Node 103 says: KEYBOARD|2026-03-01 20:04:57|activity|keys_pressed=4
+
+[2026-03-01 20:05:02] Node 103 says: MOUSE|2026-03-01 20:05:02|activity|movement_detected
+
+[2026-03-01 20:05:07] Node 103 says: KEYBOARD|2026-03-01 20:05:07|activity|keys_pressed=4
+
+[2026-03-01 20:05:17] Node 103 says: MOUSE|2026-03-01 20:05:17|activity|movement_detected
+
+[2026-03-01 20:05:17] Node 103 says: KEYBOARD|2026-03-01 20:05:17|activity|keys_pressed=4
+
+[2026-03-01 20:05:27] Node 103 says: KEYBOARD|2026-03-01 20:05:27|activity|keys_pressed=4
+
+[2026-03-01 20:05:32] Node 103 says: MOUSE|2026-03-01 20:05:32|activity|movement_detected
+
+[2026-03-01 20:05:37] Node 103 says: KEYBOARD|2026-03-01 20:05:37|activity|keys_pressed=4
+
+[2026-03-01 20:05:47] Node 103 says: MOUSE|2026-03-01 20:05:47|activity|movement_detected
+
+[2026-03-01 20:05:47] Node 103 says: KEYBOARD|2026-03-01 20:05:47|activity|keys_pressed=4
+
+[2026-03-01 20:05:57] Node 103 says: KEYBOARD|2026-03-01 20:05:57|activity|keys_pressed=4
+
+[2026-03-01 20:06:02] Node 103 says: MOUSE|2026-03-01 20:06:02|activity|movement_detected
+
+[2026-03-01 20:06:07] Node 103 says: KEYBOARD|2026-03-01 20:06:07|activity|keys_pressed=4
+
+[2026-03-01 20:06:17] Node 103 says: MOUSE|2026-03-01 20:06:17|activity|movement_detected
+
+[2026-03-01 20:06:18] Node 103 says: KEYBOARD|2026-03-01 20:06:17|activity|keys_pressed=4
+
+[2026-03-01 20:06:28] Node 103 says: KEYBOARD|2026-03-01 20:06:27|activity|keys_pressed=4
+
+[2026-03-01 20:06:32] Node 103 says: MOUSE|2026-03-01 20:06:32|activity|movement_detected
+
+[2026-03-01 20:06:38] Node 103 says: KEYBOARD|2026-03-01 20:06:38|activity|keys_pressed=4
+
+[2026-03-01 20:06:48] Node 103 says: MOUSE|2026-03-01 20:06:48|activity|movement_detected
+
+[2026-03-01 20:06:48] Node 103 says: KEYBOARD|2026-03-01 20:06:48|activity|keys_pressed=4
+
+[2026-03-01 20:06:58] Node 103 says: KEYBOARD|2026-03-01 20:06:58|activity|keys_pressed=4
+
+[2026-03-01 20:07:03] Node 103 says: MOUSE|2026-03-01 20:07:03|activity|movement_detected
+
+[2026-03-01 20:07:08] Node 103 says: KEYBOARD|2026-03-01 20:07:08|activity|keys_pressed=4
+
+[2026-03-01 20:07:18] Node 103 says: MOUSE|2026-03-01 20:07:18|activity|movement_detected
+
+[2026-03-01 20:07:18] Node 103 says: KEYBOARD|2026-03-01 20:07:18|activity|keys_pressed=4
+
+[2026-03-01 20:07:28] Node 103 says: KEYBOARD|2026-03-01 20:07:28|activity|keys_pressed=4
+
+[2026-03-01 20:07:33] Node 103 says: MOUSE|2026-03-01 20:07:33|activity|movement_detected
+
+[2026-03-01 20:07:38] Node 103 says: KEYBOARD|2026-03-01 20:07:38|activity|keys_pressed=4
+
+[2026-03-01 20:07:48] Node 103 says: MOUSE|2026-03-01 20:07:48|activity|movement_detected
+
+[2026-03-01 20:07:48] Node 103 says: KEYBOARD|2026-03-01 20:07:48|activity|keys_pressed=4
+
+[2026-03-01 20:07:58] Node 103 says: KEYBOARD|2026-03-01 20:07:58|activity|keys_pressed=4
+
+[2026-03-01 20:08:03] Node 103 says: MOUSE|2026-03-01 20:08:03|activity|movement_detected
+
+[2026-03-01 20:08:08] Node 103 says: KEYBOARD|2026-03-01 20:08:08|activity|keys_pressed=4
+
+[2026-03-01 20:08:18] Node 103 says: MOUSE|2026-03-01 20:08:18|activity|movement_detected
+
+[2026-03-01 20:08:18] Node 103 says: KEYBOARD|2026-03-01 20:08:18|activity|keys_pressed=4
+
+[2026-03-01 20:08:28] Node 103 says: KEYBOARD|2026-03-01 20:08:28|activity|keys_pressed=4
+
+[2026-03-01 20:08:33] Node 103 says: MOUSE|2026-03-01 20:08:33|activity|movement_detected
+
+[2026-03-01 20:08:38] Node 103 says: KEYBOARD|2026-03-01 20:08:38|activity|keys_pressed=4
+
+[2026-03-01 20:08:48] Node 103 says: MOUSE|2026-03-01 20:08:48|activity|movement_detected
+
+[2026-03-01 20:08:48] Node 103 says: KEYBOARD|2026-03-01 20:08:48|activity|keys_pressed=4
+
+[2026-03-01 20:08:58] Node 103 says: KEYBOARD|2026-03-01 20:08:58|activity|keys_pressed=4
+
+[2026-03-01 20:09:03] Node 103 says: MOUSE|2026-03-01 20:09:03|activity|movement_detected
+
+[2026-03-01 20:09:08] Node 103 says: KEYBOARD|2026-03-01 20:09:08|activity|keys_pressed=4
+
+[2026-03-01 20:09:19] Node 103 says: MOUSE|2026-03-01 20:09:19|activity|movement_detected
+
+[2026-03-01 20:09:19] Node 103 says: KEYBOARD|2026-03-01 20:09:19|activity|keys_pressed=4
+
+[2026-03-01 20:09:29] Node 103 says: KEYBOARD|2026-03-01 20:09:29|activity|keys_pressed=4
+
+[2026-03-01 20:09:34] Node 103 says: MOUSE|2026-03-01 20:09:34|activity|movement_detected
+
+[2026-03-01 20:09:39] Node 103 says: KEYBOARD|2026-03-01 20:09:39|activity|keys_pressed=4
+
+[2026-03-01 20:09:49] Node 103 says: MOUSE|2026-03-01 20:09:49|activity|movement_detected
+
+[2026-03-01 20:09:49] Node 103 says: KEYBOARD|2026-03-01 20:09:49|activity|keys_pressed=4
+
+[2026-03-01 20:09:59] Node 103 says: KEYBOARD|2026-03-01 20:09:59|activity|keys_pressed=4
+
+[2026-03-01 20:10:04] Node 103 says: MOUSE|2026-03-01 20:10:04|activity|movement_detected
+
+[2026-03-01 20:10:09] Node 103 says: KEYBOARD|2026-03-01 20:10:09|activity|keys_pressed=4
+
+[2026-03-01 20:10:19] Node 103 says: MOUSE|2026-03-01 20:10:19|activity|movement_detected
+
+[2026-03-01 20:10:19] Node 103 says: KEYBOARD|2026-03-01 20:10:19|activity|keys_pressed=4
+
+[2026-03-01 20:10:29] Node 103 says: KEYBOARD|2026-03-01 20:10:29|activity|keys_pressed=4
+
+[2026-03-01 20:10:34] Node 103 says: MOUSE|2026-03-01 20:10:34|activity|movement_detected
+
+[2026-03-01 20:10:39] Node 103 says: KEYBOARD|2026-03-01 20:10:39|activity|keys_pressed=4
+
+[2026-03-01 20:10:49] Node 103 says: MOUSE|2026-03-01 20:10:49|activity|movement_detected
+
+[2026-03-01 20:10:49] Node 103 says: KEYBOARD|2026-03-01 20:10:49|activity|keys_pressed=4
+
+[2026-03-01 20:10:59] Node 103 says: KEYBOARD|2026-03-01 20:10:59|activity|keys_pressed=4
+
+[2026-03-01 20:11:04] Node 103 says: MOUSE|2026-03-01 20:11:04|activity|movement_detected
+
+[2026-03-01 20:11:09] Node 103 says: KEYBOARD|2026-03-01 20:11:09|activity|keys_pressed=4
+
+[2026-03-01 20:11:19] Node 103 says: MOUSE|2026-03-01 20:11:19|activity|movement_detected
+
+[2026-03-01 20:11:19] Node 103 says: KEYBOARD|2026-03-01 20:11:19|activity|keys_pressed=4
+
+[2026-03-01 20:11:29] Node 103 says: KEYBOARD|2026-03-01 20:11:29|activity|keys_pressed=4
+
+[2026-03-01 20:11:34] Node 103 says: MOUSE|2026-03-01 20:11:34|activity|movement_detected
+
+[2026-03-01 20:11:39] Node 103 says: KEYBOARD|2026-03-01 20:11:39|activity|keys_pressed=4
+
+[2026-03-01 20:11:50] Node 103 says: MOUSE|2026-03-01 20:11:50|activity|movement_detected
+
+[2026-03-01 20:11:50] Node 103 says: KEYBOARD|2026-03-01 20:11:50|activity|keys_pressed=4
+
+[2026-03-01 20:12:00] Node 103 says: KEYBOARD|2026-03-01 20:12:00|activity|keys_pressed=4
+
+[2026-03-01 20:12:05] Node 103 says: MOUSE|2026-03-01 20:12:05|activity|movement_detected
+
+[2026-03-01 20:12:10] Node 103 says: KEYBOARD|2026-03-01 20:12:10|activity|keys_pressed=4
+
+[2026-03-01 20:12:20] Node 103 says: MOUSE|2026-03-01 20:12:20|activity|movement_detected
+
+[2026-03-01 20:12:20] Node 103 says: KEYBOARD|2026-03-01 20:12:20|activity|keys_pressed=4
+
+[2026-03-01 20:12:30] Node 103 says: KEYBOARD|2026-03-01 20:12:30|activity|keys_pressed=4
+
+[2026-03-01 20:12:35] Node 103 says: MOUSE|2026-03-01 20:12:35|activity|movement_detected
+
+[2026-03-01 20:12:40] Node 103 says: KEYBOARD|2026-03-01 20:12:40|activity|keys_pressed=4
+
+[2026-03-01 20:12:50] Node 103 says: MOUSE|2026-03-01 20:12:50|activity|movement_detected
+
+[2026-03-01 20:12:50] Node 103 says: KEYBOARD|2026-03-01 20:12:50|activity|keys_pressed=4
+
+[2026-03-01 20:13:00] Node 103 says: KEYBOARD|2026-03-01 20:13:00|activity|keys_pressed=4
+
+[2026-03-01 20:13:05] Node 103 says: MOUSE|2026-03-01 20:13:05|activity|movement_detected
+
+[2026-03-01 20:13:10] Node 103 says: KEYBOARD|2026-03-01 20:13:10|activity|keys_pressed=4
+
+[2026-03-01 20:13:20] Node 103 says: MOUSE|2026-03-01 20:13:20|activity|movement_detected
+
+[2026-03-01 20:13:20] Node 103 says: KEYBOARD|2026-03-01 20:13:20|activity|keys_pressed=4
+
+[2026-03-01 20:13:30] Node 103 says: KEYBOARD|2026-03-01 20:13:30|activity|keys_pressed=4
+
+[2026-03-01 20:13:35] Node 103 says: MOUSE|2026-03-01 20:13:35|activity|movement_detected
+
+[2026-03-01 20:13:40] Node 103 says: KEYBOARD|2026-03-01 20:13:40|activity|keys_pressed=4
+
+[2026-03-01 20:13:50] Node 103 says: MOUSE|2026-03-01 20:13:50|activity|movement_detected
+
+[2026-03-01 20:13:50] Node 103 says: KEYBOARD|2026-03-01 20:13:50|activity|keys_pressed=4
+
+[2026-03-01 20:13:52] Node 103 disconnected
+[2026-03-01 20:13:52] Node 103 removed (active: 0)
+[2026-03-01 20:17:25] Node 103 connected (active: 1)
+[2026-03-01 20:17:25] Node 103 says: NETWORK|2026-03-01 20:17:25|network_status|up
+
+[2026-03-01 20:17:40] Node 103 says: MOUSE|2026-03-01 20:17:40|status|no_hardware_mouse
+
+[2026-03-01 20:17:55] Node 103 says: MOUSE|2026-03-01 20:17:55|status|no_hardware_mouse
+
+[2026-03-01 20:18:10] Node 103 says: MOUSE|2026-03-01 20:18:10|status|no_hardware_mouse
+
+[2026-03-01 20:18:25] Node 103 says: MOUSE|2026-03-01 20:18:25|status|no_hardware_mouse
+
+[2026-03-01 20:18:40] Node 103 says: MOUSE|2026-03-01 20:18:40|status|no_hardware_mouse
+
+[2026-03-01 20:18:55] Node 103 says: MOUSE|2026-03-01 20:18:55|status|no_hardware_mouse
+
+[2026-03-01 20:19:10] Node 103 says: MOUSE|2026-03-01 20:19:10|status|no_hardware_mouse
+
+[2026-03-01 20:19:25] Node 103 says: MOUSE|2026-03-01 20:19:25|status|no_hardware_mouse
+
+[2026-03-01 20:19:40] Node 103 says: MOUSE|2026-03-01 20:19:40|status|no_hardware_mouse
+
+[2026-03-01 20:19:55] Node 103 says: MOUSE|2026-03-01 20:19:55|status|no_hardware_mouse
+
+[2026-03-01 20:20:10] Node 103 says: MOUSE|2026-03-01 20:20:10|status|no_hardware_mouse
+
+[2026-03-01 20:20:26] Node 103 says: MOUSE|2026-03-01 20:20:26|status|no_hardware_mouse
+
+[2026-03-01 20:20:41] Node 103 says: MOUSE|2026-03-01 20:20:41|status|no_hardware_mouse
+
+[2026-03-01 20:20:56] Node 103 says: MOUSE|2026-03-01 20:20:56|status|no_hardware_mouse
+
+[2026-03-01 20:21:11] Node 103 says: MOUSE|2026-03-01 20:21:11|status|no_hardware_mouse
+
+[2026-03-01 20:21:12] Node 103 disconnected
+[2026-03-01 20:21:12] Node 103 removed (active: 0)
+[2026-03-01 20:21:29] Node 103 connected (active: 2)
+[2026-03-01 20:21:29] Node 103 says: NETWORK|2026-03-01 20:21:29|network_status|up
+
+[2026-03-01 20:21:44] Node 103 says: MOUSE|2026-03-01 20:21:44|status|no_hardware_mouse
+
+[2026-03-01 20:22:00] Node 103 says: MOUSE|2026-03-01 20:22:00|status|no_hardware_mouse
+
+[2026-03-01 20:22:15] Node 103 says: MOUSE|2026-03-01 20:22:15|status|no_hardware_mouse
+
+[2026-03-01 20:22:30] Node 103 says: MOUSE|2026-03-01 20:22:30|status|no_hardware_mouse
+
+[2026-03-01 20:22:45] Node 103 says: MOUSE|2026-03-01 20:22:45|status|no_hardware_mouse
+
+[2026-03-01 20:23:00] Node 103 says: MOUSE|2026-03-01 20:23:00|status|no_hardware_mouse
+
+[2026-03-01 20:23:15] Node 103 says: MOUSE|2026-03-01 20:23:15|status|no_hardware_mouse
+
+[2026-03-01 20:23:30] Node 103 says: MOUSE|2026-03-01 20:23:30|status|no_hardware_mouse
+
+[2026-03-01 20:23:45] Node 103 says: MOUSE|2026-03-01 20:23:45|status|no_hardware_mouse
+
+[2026-03-01 20:24:00] Node 103 says: MOUSE|2026-03-01 20:24:00|status|no_hardware_mouse
+
+[2026-03-01 20:24:15] Node 103 says: MOUSE|2026-03-01 20:24:15|status|no_hardware_mouse
+
+[2026-03-01 20:24:30] Node 103 says: MOUSE|2026-03-01 20:24:30|status|no_hardware_mouse
+
+[2026-03-01 20:24:45] Node 103 says: MOUSE|2026-03-01 20:24:45|status|no_hardware_mouse
+
+[2026-03-01 20:25:00] Node 103 says: MOUSE|2026-03-01 20:25:00|status|no_hardware_mouse
+
+[2026-03-01 20:25:15] Node 103 says: MOUSE|2026-03-01 20:25:15|status|no_hardware_mouse
+
+[2026-03-01 20:25:31] Node 103 says: MOUSE|2026-03-01 20:25:31|status|no_hardware_mouse
+
+[2026-03-01 20:25:46] Node 103 says: MOUSE|2026-03-01 20:25:46|status|no_hardware_mouse
+
+[2026-03-01 20:26:01] Node 103 says: MOUSE|2026-03-01 20:26:01|status|no_hardware_mouse
+
+[2026-03-01 20:26:16] Node 103 says: MOUSE|2026-03-01 20:26:16|status|no_hardware_mouse
+
+[2026-03-01 20:26:31] Node 103 says: MOUSE|2026-03-01 20:26:31|status|no_hardware_mouse
+
+[2026-03-01 20:26:46] Node 103 says: MOUSE|2026-03-01 20:26:46|status|no_hardware_mouse
+
+[2026-03-01 20:26:49] Node 103 disconnected
+[2026-03-01 20:26:49] Node 103 removed (active: 2)
+[2026-03-01 20:27:07] Node 103 connected (active: 2)
+[2026-03-01 20:27:07] Node 103 says: NETWORK|2026-03-01 20:27:07|network_status|up
+
+[2026-03-01 20:27:22] Node 103 says: MOUSE|2026-03-01 20:27:22|status|no_hardware_mouse
+
+[2026-03-01 20:27:37] Node 103 says: MOUSE|2026-03-01 20:27:37|status|no_hardware_mouse
+
+[2026-03-01 20:27:52] Node 103 says: MOUSE|2026-03-01 20:27:52|status|no_hardware_mouse
+
+[2026-03-01 20:28:07] Node 103 says: MOUSE|2026-03-01 20:28:07|status|no_hardware_mouse
+
+[2026-03-01 20:28:22] Node 103 says: MOUSE|2026-03-01 20:28:22|status|no_hardware_mouse
+
+[2026-03-01 20:28:37] Node 103 says: MOUSE|2026-03-01 20:28:37|status|no_hardware_mouse
+
+[2026-03-01 20:28:52] Node 103 says: MOUSE|2026-03-01 20:28:52|status|no_hardware_mouse
+
+[2026-03-01 20:29:07] Node 103 says: MOUSE|2026-03-01 20:29:07|status|no_hardware_mouse
+
+[2026-03-01 20:29:22] Node 103 says: MOUSE|2026-03-01 20:29:22|status|no_hardware_mouse
+
+[2026-03-01 20:29:37] Node 103 says: MOUSE|2026-03-01 20:29:37|status|no_hardware_mouse
+
+[2026-03-01 20:29:52] Node 103 says: MOUSE|2026-03-01 20:29:52|status|no_hardware_mouse
+
+[2026-03-01 20:30:07] Node 103 says: MOUSE|2026-03-01 20:30:07|status|no_hardware_mouse
+
+[2026-03-01 20:30:22] Node 103 says: MOUSE|2026-03-01 20:30:22|status|no_hardware_mouse
+
+[2026-03-01 20:30:38] Node 103 says: MOUSE|2026-03-01 20:30:38|status|no_hardware_mouse
+
+[2026-03-01 20:30:53] Node 103 says: MOUSE|2026-03-01 20:30:53|status|no_hardware_mouse
+
+[2026-03-01 20:31:08] Node 103 says: MOUSE|2026-03-01 20:31:08|status|no_hardware_mouse
+
+[2026-03-01 20:31:15] Node 103 disconnected
+[2026-03-01 20:31:15] Node 103 removed (active: 0)
+[2026-03-01 20:31:33] Node 103 connected (active: 3)
+[2026-03-01 20:31:33] Node 103 says: NETWORK|2026-03-01 20:31:33|network_status|up
+
+[2026-03-01 20:31:48] Node 103 says: MOUSE|2026-03-01 20:31:48|status|no_hardware_mouse
+
+[2026-03-01 20:32:01] Node 103 disconnected
+[2026-03-01 20:32:01] Node 103 removed (active: 2)
+[2026-03-01 20:32:21] Node 103 connected (active: 3)
+[2026-03-01 20:32:21] Node 103 says: NETWORK|2026-03-01 20:32:21|network_status|up
+
+[2026-03-01 20:32:36] Node 103 says: MOUSE|2026-03-01 20:32:36|status|no_hardware_mouse
+
+[2026-03-01 20:32:51] Node 103 says: MOUSE|2026-03-01 20:32:51|status|no_hardware_mouse
+
+[2026-03-01 20:33:06] Node 103 says: MOUSE|2026-03-01 20:33:06|status|no_hardware_mouse
+
+[2026-03-01 20:33:21] Node 103 says: MOUSE|2026-03-01 20:33:21|status|no_hardware_mouse
+
+[2026-03-01 20:33:36] Node 103 says: MOUSE|2026-03-01 20:33:36|status|no_hardware_mouse
+
+[2026-03-01 20:33:51] Node 103 says: MOUSE|2026-03-01 20:33:51|status|no_hardware_mouse
+
+[2026-03-01 20:34:07] Node 103 says: MOUSE|2026-03-01 20:34:07|status|no_hardware_mouse
+
+[2026-03-01 20:34:22] Node 103 says: MOUSE|2026-03-01 20:34:22|status|no_hardware_mouse
+
+[2026-03-01 20:34:37] Node 103 says: MOUSE|2026-03-01 20:34:37|status|no_hardware_mouse
+
+[2026-03-01 20:34:52] Node 103 says: MOUSE|2026-03-01 20:34:52|status|no_hardware_mouse
+
+[2026-03-01 20:35:07] Node 103 says: MOUSE|2026-03-01 20:35:07|status|no_hardware_mouse
+
+[2026-03-01 20:35:22] Node 103 says: MOUSE|2026-03-01 20:35:22|status|no_hardware_mouse
+
+[2026-03-01 20:35:37] Node 103 says: MOUSE|2026-03-01 20:35:37|status|no_hardware_mouse
+
+[2026-03-01 20:35:52] Node 103 says: MOUSE|2026-03-01 20:35:52|status|no_hardware_mouse
+
+[2026-03-01 20:36:04] Node 103 disconnected
+[2026-03-01 20:36:04] Node 103 removed (active: 0)
+[2026-03-01 20:36:34] Node 103 connected (active: 2)
+[2026-03-01 20:36:34] Node 103 says: NETWORK|2026-03-01 20:36:34|network_status|up
+
+[2026-03-01 20:36:49] Node 103 says: MOUSE|2026-03-01 20:36:49|status|no_hardware_mouse
+
+[2026-03-01 20:37:04] Node 103 says: MOUSE|2026-03-01 20:37:04|status|no_hardware_mouse
+
+[2026-03-01 20:37:19] Node 103 says: MOUSE|2026-03-01 20:37:19|status|no_hardware_mouse
+
+[2026-03-01 20:37:35] Node 103 says: MOUSE|2026-03-01 20:37:35|status|no_hardware_mouse
+
+[2026-03-01 20:37:50] Node 103 says: MOUSE|2026-03-01 20:37:50|status|no_hardware_mouse
+
+[2026-03-01 20:38:05] Node 103 says: MOUSE|2026-03-01 20:38:05|status|no_hardware_mouse
+
+[2026-03-01 20:38:20] Node 103 says: MOUSE|2026-03-01 20:38:20|status|no_hardware_mouse
+
+[2026-03-01 20:38:35] Node 103 says: MOUSE|2026-03-01 20:38:35|status|no_hardware_mouse
+
+[2026-03-01 20:38:50] Node 103 says: MOUSE|2026-03-01 20:38:50|status|no_hardware_mouse
+
+[2026-03-01 20:39:05] Node 103 says: MOUSE|2026-03-01 20:39:05|status|no_hardware_mouse
+
+[2026-03-01 20:39:20] Node 103 says: MOUSE|2026-03-01 20:39:20|status|no_hardware_mouse
+
+[2026-03-01 20:39:35] Node 103 says: MOUSE|2026-03-01 20:39:35|status|no_hardware_mouse
+
+[2026-03-01 20:39:50] Node 103 says: MOUSE|2026-03-01 20:39:50|status|no_hardware_mouse
+
+[2026-03-01 20:39:51] Node 103 disconnected
+[2026-03-01 20:39:51] Node 103 removed (active: 2)
+[2026-03-02 02:10:54] Node 103 connected (active: 1)
+[2026-03-02 02:10:54] Node 103 says: NETWORK|2026-03-02 02:10:54|network_status|up
+
+[2026-03-02 02:11:09] Node 103 says: MOUSE|2026-03-02 02:11:09|status|no_hardware_mouse
+
+[2026-03-02 02:11:24] Node 103 says: MOUSE|2026-03-02 02:11:24|status|no_hardware_mouse
+
+[2026-03-02 02:11:39] Node 103 says: MOUSE|2026-03-02 02:11:39|status|no_hardware_mouse
+
+[2026-03-02 02:11:54] Node 103 says: MOUSE|2026-03-02 02:11:54|status|no_hardware_mouse
+
+[2026-03-02 02:12:09] Node 103 says: MOUSE|2026-03-02 02:12:09|status|no_hardware_mouse
+
+[2026-03-02 02:12:24] Node 103 says: MOUSE|2026-03-02 02:12:24|status|no_hardware_mouse
+
+[2026-03-02 02:12:39] Node 103 says: MOUSE|2026-03-02 02:12:39|status|no_hardware_mouse
+
+[2026-03-02 02:12:54] Node 103 says: MOUSE|2026-03-02 02:12:54|status|no_hardware_mouse
+
+[2026-03-02 02:13:09] Node 103 says: MOUSE|2026-03-02 02:13:09|status|no_hardware_mouse
+
+[2026-03-02 02:13:24] Node 103 says: MOUSE|2026-03-02 02:13:24|status|no_hardware_mouse
+
+[2026-03-02 02:13:39] Node 103 says: MOUSE|2026-03-02 02:13:39|status|no_hardware_mouse
+
+[2026-03-02 02:13:54] Node 103 says: MOUSE|2026-03-02 02:13:54|status|no_hardware_mouse
+
+[2026-03-02 02:14:10] Node 103 says: MOUSE|2026-03-02 02:14:10|status|no_hardware_mouse
+
+[2026-03-02 02:14:25] Node 103 says: MOUSE|2026-03-02 02:14:25|status|no_hardware_mouse
+
+[2026-03-02 02:14:40] Node 103 says: MOUSE|2026-03-02 02:14:40|status|no_hardware_mouse
+
+[2026-03-02 02:14:51] Node 103 disconnected
+[2026-03-02 02:14:51] Node 103 removed (active: 1)

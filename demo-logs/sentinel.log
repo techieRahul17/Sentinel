@@ -1,0 +1,16 @@
+[2026-03-01 20:04:16[] 2026-03-01 20:04:16Root listening on 0.0.0.0:1612] 
+CLI socket listening on /tmp/sentinel.sock
+[[2026-03-01 20:17:242026-03-01 20:17:24] ] Root listening on 0.0.0.0:1612CLI socket listening on /tmp/sentinel.sock
+
+[[2026-03-01 20:21:292026-03-01 20:21:29] ] CLI socket listening on /tmp/sentinel.sockRoot listening on 0.0.0.0:1612
+
+[[2026-03-01 20:27:062026-03-01 20:27:06] ] Root listening on 0.0.0.0:1612CLI socket listening on /tmp/sentinel.sock
+
+[[2026-03-01 20:31:332026-03-01 20:31:33] ] Root listening on 0.0.0.0:1612CLI socket listening on /tmp/sentinel.sock
+
+[[2026-03-01 20:32:212026-03-01 20:32:21] ] Root listening on 0.0.0.0:1612CLI socket listening on /tmp/sentinel.sock
+
+[[2026-03-01 20:36:342026-03-01 20:36:34] ] Root listening on 0.0.0.0:1612CLI socket listening on /tmp/sentinel.sock
+
+[[2026-03-02 02:10:532026-03-02 02:10:53] ] Root listening on 0.0.0.0:1612CLI socket listening on /tmp/sentinel.sock
+
